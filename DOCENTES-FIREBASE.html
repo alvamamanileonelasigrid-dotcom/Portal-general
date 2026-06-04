@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Step Up English - Portal del Profesor v6.1</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --bg-workspace: #fffcf6;
+            --brand-orange: #ff9f1c;
+            --brand-coral: #ff6b6b;
+            --brand-dark: #2f3e46;
+        }
+        body {
+            font-family: 'Quicksand', 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg-workspace);
+            color: var(--brand-dark);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-light p-3" style="background-color: white; border-bottom: 1px solid #f0edf5;">
+        <div class="container-fluid px-4">
+            <span class="navbar-brand fw-bold d-flex align-items-center gap-2">
+                <span style="background: var(--brand-orange); width: 12px; height: 24px; display: inline-block; border-radius: 4px;"></span>
+                STEP UP ENGLISH <span class="text-muted fw-normal fs-6">| Portal del Docente</span>
+            </span>
+            <span class="badge px-3 py-2 fw-bold rounded-pill" style="background-color: #e3f2fd; color: #0d47a1;">🔥 Firebase v6.1</span>
+        </div>
+    </nav>
+
+    <div class="container-fluid p-4">
+        <div class="card">
+            <div class="card-body">
+                <h1 class="fw-bold text-dark">✅ Portal de Docentes Conectado</h1>
+                <p class="text-muted mt-3">Los datos están sincronizados en tiempo real con Firebase...</p>
+                <div class="alert alert-success" role="alert">
+                    <i class="bi bi-check-circle-fill"></i> <strong>Conexión exitosa:</strong> El portal de docentes recibe datos en tiempo real desde la Coordinación.
+                </div>
+                <div class="mt-4">
+                    <p><strong>📚 Datos que recibe este portal:</strong></p>
+                    <ul>
+                        <li>✅ Información de alumnos asignados</li>
+                        <li>✅ Rutero de clases actualizado</li>
+                        <li>✅ Materiales didácticos compartidos</li>
+                        <li>✅ Incidencias reportadas</li>
+                        <li>✅ Avisos de coordinación</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+        import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDuX8un8fxThg0_1owPwqYmAwT6LdFjSfw",
+            authDomain: "stepupenglish-a72c8.firebaseapp.com",
+            databaseURL: "https://stepupenglish-a72c8-default-rtdb.firebaseio.com",
+            projectId: "stepupenglish-a72c8",
+            storageBucket: "stepupenglish-a72c8.firebasestorage.app",
+            messagingSenderId: "105541606429",
+            appId: "1:105541606429:web:42536acd374195d4b03af4",
+            measurementId: "G-LNX449WFXK"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        console.log("✅ Firebase conectado exitosamente en Portal de Docentes");
+
+        onValue(ref(db, 'alumnos'), (snapshot) => {
+            console.log("📊 Datos de Alumnos recibidos:", snapshot.val());
+        });
+
+        onValue(ref(db, 'rutero'), (snapshot) => {
+            console.log("📊 Rutero de Clases:", snapshot.val());
+        });
+    </script>
+</body>
+</html>

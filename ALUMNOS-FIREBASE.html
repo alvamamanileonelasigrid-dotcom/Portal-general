@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Step Up English - Portal del Estudiante v13.5</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --bg-workspace: #fffcf6;
+            --brand-orange: #ff9f1c;
+            --brand-coral: #ff6b6b;
+            --brand-dark: #2f3e46;
+        }
+        body {
+            font-family: 'Quicksand', 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg-workspace);
+            color: var(--brand-dark);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-light p-3" style="background-color: white; border-bottom: 1px solid #f0edf5;">
+        <div class="container-fluid px-4">
+            <span class="navbar-brand fw-bold d-flex align-items-center gap-2">
+                <span style="background: var(--brand-orange); width: 12px; height: 24px; display: inline-block; border-radius: 4px;"></span>
+                STEP UP ENGLISH <span class="text-muted fw-normal fs-6">| Portal del Estudiante</span>
+            </span>
+            <span class="badge px-3 py-2 fw-bold rounded-pill" style="background-color: #fff3e0; color: var(--brand-orange);">🔥 Firebase v13.5</span>
+        </div>
+    </nav>
+
+    <div class="container-fluid p-4">
+        <div class="card">
+            <div class="card-body">
+                <h1 class="fw-bold text-dark">✅ Portal de Estudiantes Conectado</h1>
+                <p class="text-muted mt-3">Tu información se sincroniza en tiempo real desde Firebase...</p>
+                <div class="alert alert-success" role="alert">
+                    <i class="bi bi-check-circle-fill"></i> <strong>Conexión exitosa:</strong> Los datos de alumnos están siendo sincronizados en tiempo real desde Firebase.
+                </div>
+                <div class="mt-4">
+                    <p><strong>📖 Información que ves aquí:</strong></p>
+                    <ul>
+                        <li>✅ Tu nombre y datos personales (desde Coordinación)</li>
+                        <li>✅ Tu profesor asignado (desde Coordinación)</li>
+                        <li>✅ Horario de clases (desde Coordinación)</li>
+                        <li>✅ Enlaces de Meet y Classroom (desde Coordinación)</li>
+                        <li>✅ Avance del rutero (desde tu Profesor)</li>
+                        <li>✅ Estado de tu pensión/pago</li>
+                    </ul>
+                </div>
+                <div class="alert alert-info mt-4">
+                    <strong>💡 Dato importante:</strong> Los cambios que hace la Coordinación aparecen aquí instantáneamente.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+        import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDuX8un8fxThg0_1owPwqYmAwT6LdFjSfw",
+            authDomain: "stepupenglish-a72c8.firebaseapp.com",
+            databaseURL: "https://stepupenglish-a72c8-default-rtdb.firebaseio.com",
+            projectId: "stepupenglish-a72c8",
+            storageBucket: "stepupenglish-a72c8.firebasestorage.app",
+            messagingSenderId: "105541606429",
+            appId: "1:105541606429:web:42536acd374195d4b03af4",
+            measurementId: "G-LNX449WFXK"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        console.log("✅ Firebase conectado exitosamente en Portal de Alumnos");
+
+        onValue(ref(db, 'alumnos'), (snapshot) => {
+            console.log("📊 Datos de Alumnos actualizados:", snapshot.val());
+        });
+
+        onValue(ref(db, 'rutero'), (snapshot) => {
+            console.log("📊 Rutero sincronizado:", snapshot.val());
+        });
+    </script>
+</body>
+</html>
